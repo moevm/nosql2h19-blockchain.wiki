@@ -18,7 +18,7 @@
 
 ## Estimating data size
 db.bank_accounts.dataSize() = 1444 byte
-db.users.dataSize() = 3686 byte
+db.users.dataSize() = 3686 byte 
 db.stats() = {
 "db" : "wallet",
 "collections" : 2,
@@ -64,4 +64,6 @@ db.users.create_index([("login", pymongo.ASCENDING)], unique=True)
 db.bank_accounts.update_one({"_id": instance_user_from["bank_account"]}, { "$inc": {resources: -value_remitt}})
 ```
 
+## Compare models
 
+## Сonsectary
