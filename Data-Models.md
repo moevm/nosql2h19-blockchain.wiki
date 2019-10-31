@@ -16,25 +16,9 @@
     * dollars - double
     * rubles - double
 * Transactions
-
+    * key_pair
 ## Estimating data size
 ![Data size](https://github.com/moevm/nosql2h19-blockchain/blob/dev/images/DataSize.jpg)
-db.bank_accounts.dataSize() = 1444 byte
-db.users.dataSize() = 3686 byte 
-db.stats() = {
-"db" : "wallet",
-"collections" : 2,
-"views" : 0,
-"objects" : NumberLong(48),
-	"avgObjSize" : 106.875,
-	"dataSize" : NumberLong(5130),
-	"storageSize" : NumberLong(73728),
-	"numExtents" : NumberLong(0),
-	"indexes" : 3,
-	"indexSize" : NumberLong(110592),
-	"fileSize" : NumberLong(0),
-	"nsSizeMB" : 0,
-}
 
 ## Model redundancy
 ```
