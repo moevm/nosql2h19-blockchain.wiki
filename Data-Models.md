@@ -1,4 +1,5 @@
 ## DB schema
+![Schema](https://github.com/moevm/nosql2h19-blockchain/blob/dev/images/Diagram.png)
 ## Entities list of model
 * Users
 * Bank accounts
@@ -17,6 +18,7 @@
 * Transactions
 
 ## Estimating data size
+![Data size](https://github.com/moevm/nosql2h19-blockchain/blob/dev/images/DataSize.jpg)
 db.bank_accounts.dataSize() = 1444 byte
 db.users.dataSize() = 3686 byte 
 db.stats() = {
@@ -63,7 +65,8 @@ db.bank_accounts.insert_one(init_bank_account).inserted_id
 db.users.create_index([("login", pymongo.ASCENDING)], unique=True)
 db.bank_accounts.update_one({"_id": instance_user_from["bank_account"]}, { "$inc": {resources: -value_remitt}})
 ```
-
+## An analogue of the data model for SQL DBMS
+![SQL](https://github.com/moevm/nosql2h19-blockchain/blob/dev/images/model.png)
 ## Compare models
 
 ## Сonsectary
