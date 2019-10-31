@@ -17,6 +17,7 @@
     * rubles - double
 * Transactions
     * key_pair
+    * info
 ## Estimating data size
 ![Data size](https://github.com/moevm/nosql2h19-blockchain/blob/dev/images/DataSize.jpg)
 
