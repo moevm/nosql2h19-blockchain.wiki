@@ -16,6 +16,7 @@
     * dollars - double
     * rubles - double
 * Transactions
+    * user_id
     * key_pair
     * info
 ## Estimating data size
@@ -23,13 +24,18 @@
 
 ## Model redundancy
 ```
-ObjectId = 12 bytes 
+ObjectId = 12 bytes
 String - 1 symb = 4 bytes * 255 symbols = 1020 b
 Double = 64 bytes
 
-bank_accounts = 98208 b
-users	      = 4608 b
+bank_accounts = {bitckoin: double, dollars: double, rubles: double } = 192 + 12 = 202 b
+users = {"login": string, password: string, permission: string, bank_account: string, e-mail: string} =5100  + 12 = 5112 b
+transaction = {user_id: string, key_pair: string, meta_data: string} = 3060 + 12 = 3072 b
+
 ```
+**V = S\*5112 + S\*202 + S\*N\*3072 = S\*(5313 + N\*3072)**
+
+Where _S_ - count of users, _N_ - count transactions each user
 
 | Actual volume | "Clean" data volume | Diff |
 |---|---|---|
@@ -52,6 +58,19 @@ db.bank_accounts.update_one({"_id": instance_user_from["bank_account"]}, { "$inc
 ```
 ## An analogue of the data model for SQL DBMS
 ![SQL](https://github.com/moevm/nosql2h19-blockchain/blob/dev/images/model.png)
-## Compare models
 
+## Compare models
+```
+String - 1 symb = 4 bytes * 255 symbols = 1020 b
+Float = 4 bytes
+int  = 4 b
+
+bank_accounts = {bitckoin: float, dollars: float, rubles: float } = 12 b
+users = {"login": string, password: string, permission: string, bank_account: int, e-mail: string} = 4084 b
+transaction = {user_id: int, key_pair: string, meta_data: string} = 2044 b
+```
+**V = S\*12 + S\*4084 + S\*N\*2044 = S\*(4096 + N\*2044)**
+
+Where _S_ - count of users, _N_ - count transactions each user
 ## Сonsectary
+In the related database, our data model has less size than in not related, but we get more capability for extending functionality our application.
