@@ -25,15 +25,19 @@
 ## Model redundancy
 ```
 ObjectId = 12 bytes
-String - 1 symb = 4 bytes * 255 symbols = 1020 b
-Double = 64 bytes
+String - 1 symb = 4 bytes * 10 symbols = 40 b
+Double = 8 bytes
 
-bank_accounts = {bitckoin: double, dollars: double, rubles: double } = 192 + 12 = 202 b
-users = {"login": string, password: string, permission: string, bank_account: string, e-mail: string} =5100  + 12 = 5112 b
-transaction = {user_id: string, key_pair: string, meta_data: string} = 3060 + 12 = 3072 b
+users = {"login": string, password: string, permission: string, e-mail: string} = 40 b
+bank_accounts = {"user_id": string, bitckoin: double, dollars: double, rubles: double } = 64 b
+transaction = {user_id: string, key_pair: string, meta_data: string} = 120 b
 
 ```
-**V = S\*5112 + S\*202 + S\*N\*3072 = S\*(5313 + N\*3072)**
+**"Clean" data volume**
+**V = S\*40 + S\*64 + S\*N\*120 = S\*(104 + N\*120)**
+
+**Actual volume**
+**V = S\*173 + S\*44 + S\*N\*200 = S\*(213+ N\*200)**
 
 Where _S_ - count of users, _N_ - count transactions each user
 
@@ -73,4 +77,4 @@ transaction = {user_id: int, key_pair: string, meta_data: string} = 2044 b
 
 Where _S_ - count of users, _N_ - count transactions each user
 ## Сonsectary
-In the related database, our data model has less size than in not related, but we get more capability for extending functionality our application.
+In the related database, our data model has less size than not related, but we get more capability for extending the functionality of our application.
