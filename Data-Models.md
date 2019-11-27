@@ -63,6 +63,16 @@ db.bank_accounts.update_one({"_id": instance_user_from["bank_account"]}, { "$inc
 ## An analogue of the data model for SQL DBMS
 ![SQL](https://github.com/moevm/nosql2h19-blockchain/blob/dev/images/model.png)
 
+```MySQL
+insert into Users (login, password, permition, `e-mail`, bank_account_id) values ("akuma", "123ads", "admin", "akuma@mail.com", 1);
+insert into `Bank accounts` (Bitcoin, Dollars, Rubles, `Key`) values (12.1, 0.0, 1.0, "sdsdfsfSDsfsfqe");
+insert into Transaction (Bitcoin, Dollars, Rubles, `Key`) values ("sdsdfsfSDFsf3esf3", "27.11.19-23:19");
+update `Bank accounts` set Bitcoin = 9, Dollars = 120 where id = 8;
+select  login, bank_account_id, Bitcoin  from `Bank accounts` bk join  Users u on  bk.id = u.bank_account_id;
+select count(`permition`) as CountUsers from Users where `permition`="user";
+select  login,  `Key`, metadata from `Bank accounts` bk join  Users u on bk.id = u.bank_account_id join Transaction t on t.`key` = bk.`Key`;
+```
+
 ## Compare models
 ```
 String - 1 symb = 4 bytes * 255 symbols = 1020 b
