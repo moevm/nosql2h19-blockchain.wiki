@@ -83,7 +83,10 @@ bank_accounts = {bitckoin: float, dollars: float, rubles: float } = 12 b
 users = {"login": string, password: string, permission: string, bank_account: int, e-mail: string} = 4084 b
 transaction = {user_id: int, key_pair: string, meta_data: string} = 2044 b
 ```
+**"Clean" data volume**
 **V = S\*12 + S\*4084 + S\*N\*2044 = S\*(4096 + N\*2044)**
+
+**Actual volume**
 
 Where _S_ - count of users, _N_ - count transactions each user
 ## Сonsectary
