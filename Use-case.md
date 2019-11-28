@@ -12,4 +12,5 @@
 Так же на главной странице вы можете увидеть общую статистику о нашем сервисе. И просмотреть личную статистику на своей странице.
 
 **Макет пользовательского интерфейса**
-![Graph](https://github.com/moevm/nosql2h19-blockchain/blob/master/images/UseCase.svg)
+
+![Graph](https://github.com/moevm/nosql2h19-blockchain/blob/master/images/UseCase.jpg)
