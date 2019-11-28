@@ -75,18 +75,18 @@ select  login,  `Key`, metadata from `Bank accounts` bk join  Users u on bk.id =
 
 ## Compare models
 ```
-String - 1 symb = 4 bytes * 255 symbols = 1020 b
+String - 1 symb = 4 bytes * 10 symbols = 40 b
 Float = 4 bytes
 int  = 4 b
 
 bank_accounts = {bitckoin: float, dollars: float, rubles: float } = 12 b
-users = {"login": string, password: string, permission: string, bank_account: int, e-mail: string} = 4084 b
-transaction = {user_id: int, key_pair: string, meta_data: string} = 2044 b
+users = {"login": string, password: string, permission: string, bank_account: int, e-mail: string} = 164 b
+transaction = {user_id: int, key_pair: string, meta_data: string} = 24 b
 ```
 **"Clean" data volume**
-**V = S\*12 + S\*4084 + S\*N\*2044 = S\*(4096 + N\*2044)**
+**V = S\*12 + S\*164 + S\*N\*24 = S\*(176 + N\*24)**
 
-**Actual volume**
+**Actual volume** = S\*12 + S\*164 + S\*N\*24 = S\*(176 + N\*24)**
 
 Where _S_ - count of users, _N_ - count transactions each user
 ## Сonsectary
