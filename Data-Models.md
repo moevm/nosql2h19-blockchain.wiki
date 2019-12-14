@@ -78,6 +78,8 @@ select  login,  `Key`, metadata from `Bank accounts` bk join  Users u on bk.id =
 String - 1 symb = 4 bytes * 10 symbols = 40 b
 Float = 4 bytes
 int  = 4 b
+foregion key users = 2*int
+foregion key transactions = string = 40 b
 
 bank_accounts = {bitckoin: float, dollars: float, rubles: float } = 12 b
 users = {"login": string, password: string, permission: string, bank_account: int, e-mail: string} = 164 b
@@ -86,7 +88,7 @@ transaction = {user_id: int, key_pair: string, meta_data: string} = 24 b
 **"Clean" data volume**
 **V = S\*12 + S\*164 + S\*N\*24 = S\*(176 + N\*24)**
 
-**Actual volume** = S\*12 + S\*164 + S\*N\*24 = S\*(176 + N\*24)**
+**Actual volume = S\*12 + S\*8 + S\*164 + S\*N\*(24 + 40) = S\*(184 + N\*64)**
 
 Where _S_ - count of users, _N_ - count transactions each user
 ## Сonsectary
